@@ -1,0 +1,17 @@
+:root {
+  --majorelle: #4b3fd1;
+  --safran: #f4a300;
+  --encre: #14172b;
+  --brume: #f4f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--brume);
+  color: var(--encre);
+}

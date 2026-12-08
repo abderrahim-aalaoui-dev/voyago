@@ -51,6 +51,7 @@ class BookingController extends Controller
             'date_arrivee' => 'required|date|after_or_equal:today',
             'date_depart' => 'required|date|after:date_arrivee',
             'personnes' => 'required|integer|min:1|max:10',
+            'telephone' => 'required|string|max:30',
         ]);
 
         return DB::transaction(function () use ($request, $data) {
@@ -78,6 +79,7 @@ class BookingController extends Controller
                 'date_depart' => $data['date_depart'],
                 'personnes' => $data['personnes'],
                 'prix_total' => $nuits * $room->prix_nuit,
+                'telephone' => $data['telephone'],
             ]);
 
             return response()->json($booking, 201);

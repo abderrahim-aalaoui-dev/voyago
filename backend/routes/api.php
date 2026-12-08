@@ -4,7 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
-
+use App\Http\Controllers\TrainController;
+use App\Http\Controllers\AdminController;
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
@@ -41,3 +42,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/bookings/{id}', [BookingController::class, 'destroy']);
 });
 Route::get('/hotels/{id}/rooms', [BookingController::class, 'chambres']);
+Route::get('/trains', [TrainController::class, 'index']);
+
+Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
+    Route::get('/stats', [AdminController::class, 'stats']);
+    Route::get('/bookings', [AdminController::class, 'bookings']);
+    Route::get('/tickets', [AdminController::class, 'tickets']);
+    Route::get('/users', [AdminController::class, 'users']);
+    Route::post('/hotels', [AdminController::class, 'storeHotel']);
+    Route::delete('/hotels/{id}', [AdminController::class, 'destroyHotel']);
+    Route::get('/trains', [AdminController::class, 'trains']);
+Route::post('/trains', [AdminController::class, 'storeTrain']);
+Route::delete('/trains/{id}', [AdminController::class, 'destroyTrain']);
+});

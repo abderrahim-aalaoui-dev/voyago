@@ -6,6 +6,9 @@ import HotelDetail from "./pages/HotelDetail";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Reservations from "./pages/Reservations";
+import Trains from "./pages/Trains";
+import Billets from "./pages/Billets";
+import Admin from "./pages/Admin";
 import "./App.css";
 
 export default function App() {
@@ -38,9 +41,12 @@ export default function App() {
         <Link to="/" className="navbar__logo">Voyago</Link>
         <nav className="navbar__links">
           <Link to="/hotels">Hôtels</Link>
+          <Link to="/trains">Trains</Link>
           {user ? (
             <>
               <Link to="/reservations">Mes réservations</Link>
+              <Link to="/billets">Mes billets</Link>
+              {user.is_admin && <Link to="/admin">Administration</Link>}
               <span>Bonjour, {user.name}</span>
               <button onClick={deconnexion}>Déconnexion</button>
             </>
@@ -57,17 +63,34 @@ export default function App() {
         <Route path="/" element={<Accueil />} />
         <Route path="/hotels" element={<Home />} />
         <Route path="/hotels/:id" element={<HotelDetail />} />
+        <Route path="/trains" element={<Trains />} />
         <Route path="/reservations" element={<Reservations />} />
+        <Route path="/billets" element={<Billets />} />
+        
+        <Route path="/admin" element={<Admin />} />
         <Route path="/connexion" element={<Login onAuth={onAuth} />} />
         <Route path="/inscription" element={<Register onAuth={onAuth} />} />
         <Route path="*" element={<main className="container"><p>Page introuvable.</p></main>} />
       </Routes>
 
       <footer className="footer">
-        <div className="footer__inner">
-          <strong>Voyago</strong>
-          <span>Projet de démonstration · © 2026</span>
+        <div className="footer__colonnes">
+          <div>
+            <strong>Voyago</strong>
+            <p>Hôtels et billets de train au Maroc.</p>
+          </div>
+          <div>
+            <h4>Explorer</h4>
+            <Link to="/hotels">Hôtels</Link>
+            <Link to="/trains">Trains</Link>
+          </div>
+          <div>
+            <h4>Mon compte</h4>
+            <Link to="/reservations">Mes réservations</Link>
+            <Link to="/billets">Mes billets</Link>
+          </div>
         </div>
+        <div className="footer__bas">Projet de démonstration · © 2026 Voyago</div>
       </footer>
     </>
   );

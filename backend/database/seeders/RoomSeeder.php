@@ -11,6 +11,10 @@ class RoomSeeder extends Seeder
     public function run(): void
     {
         foreach (Hotel::all() as $hotel) {
+            if (Room::where('hotel_id', $hotel->id)->exists()) {
+                continue;
+            }
+
             Room::create([
                 'hotel_id' => $hotel->id,
                 'type' => 'Chambre simple',

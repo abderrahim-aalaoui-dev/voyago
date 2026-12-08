@@ -7,7 +7,7 @@ export default function HotelDetail() {
   const { id } = useParams();
   const [hotel, setHotel] = useState(null);
   const [erreur, setErreur] = useState(false);
-  const [form, setForm] = useState({ date_arrivee: "", date_depart: "", personnes: 2 });
+  const [form, setForm] = useState({ date_arrivee: "", date_depart: "", personnes: 2, telephone: "" });
   const [rooms, setRooms] = useState([]);
   const [roomId, setRoomId] = useState(null);
   const [message, setMessage] = useState(null);
@@ -123,6 +123,9 @@ export default function HotelDetail() {
               <label>Personnes
                 <input type="number" name="personnes" min="1" max="10" value={form.personnes} onChange={change} required />
               </label>
+              <label>Téléphone
+  <input type="tel" name="telephone" value={form.telephone} onChange={change} required />
+</label>
 
               {nuits > 0 && (
                 <div className="rooms">

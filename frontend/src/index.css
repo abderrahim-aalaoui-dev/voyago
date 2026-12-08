@@ -1,8 +1,23 @@
+
 :root {
-  --majorelle: #4b3fd1;
-  --safran: #f4a300;
-  --encre: #14172b;
-  --brume: #f4f6fb;
+  /* Brand colors */
+  --majorelle: #123B5D;
+  --safran: #E5B85C;
+  --encre: #203449;
+
+  /* Background colors */
+  --brume: #F4F7FA;
+  --white: #FFFFFF;
+
+  /* Additional colors */
+  --ocean-light: #E5EEF5;
+  --teal: #397C78;
+  --muted: #718096;
+  --border: #e6f0e2;
+
+  /* Status colors */
+  --success: #278568;
+  --danger: #D9534F;
 }
 
 * {

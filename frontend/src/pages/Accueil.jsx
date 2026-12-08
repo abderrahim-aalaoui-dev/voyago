@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import HotelCard from "../components/HotelCard";
-
+const BASE = import.meta.env.BASE_URL;
 const VILLES = ["Marrakech", "Casablanca", "Fès", "Tanger", "Chefchaouen","Agadir", "Kénitra", "Meknès", "Oujda"];
 const GARES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fès","Agadir"," Kénitra", "Meknès", "Oujda"];
 
@@ -117,7 +117,7 @@ export default function Accueil() {
           {DESTINATIONS.map((d) => (
             <Link key={d.ville} to={`/hotels?ville=${d.ville}`} className="destination">
               <img
-                src={`/hotels/${d.image}.jpg`}
+              src={`${BASE}hotels/${d.image}.jpg`}
                 alt={d.ville}
                 loading="lazy"
                 onError={(e) => (e.currentTarget.style.display = "none")}
@@ -140,7 +140,7 @@ export default function Accueil() {
             <Link to="/trains" className="btn-link">Voir les trains</Link>
           </div>
           <div className="banniere__image">
-            <img src="/train.jpg" alt="Train" loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} />
+            <img src={`${BASE}train.jpg`} alt="Train" loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} />
           </div>
         </div>
         <div className="trajets">

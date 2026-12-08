@@ -969,3 +969,41 @@
   padding: 16px;
   margin: 0;
 }
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.navbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.navbar__links {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.services {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .navbar__links {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .destinations--grandes .destination {
+    height: 200px;
+  }
+}

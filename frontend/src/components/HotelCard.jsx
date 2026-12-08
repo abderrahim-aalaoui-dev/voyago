@@ -5,7 +5,7 @@ export default function HotelCard({ hotel }) {
     <article className="hotel-card">
       <Link to={`/hotels/${hotel.id}`} className="hotel-card__image">
   <img
-    src={`/hotels/${hotel.id}.jpg`}
+    src={hotel.image_url || `${import.meta.env.BASE_URL}hotels/${hotel.id}.jpg`}
     alt={hotel.nom}
     onError={(e) => (e.currentTarget.style.display = "none")}
   />

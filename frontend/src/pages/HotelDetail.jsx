@@ -99,7 +99,7 @@ export default function HotelDetail() {
       <div className="detail">
         <div className="detail__image">
           <img
-            src={`/hotels/${hotel.id}.jpg`}
+            src={hotel.image_url || `${import.meta.env.BASE_URL}hotels/${hotel.id}.jpg`}
             alt={hotel.nom}
             onError={(e) => (e.currentTarget.style.display = "none")}
           />

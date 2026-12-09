@@ -117,11 +117,15 @@ export default function Accueil() {
           {DESTINATIONS.map((d) => (
             <Link key={d.ville} to={`/hotels?ville=${d.ville}`} className="destination">
               <img
-              src={`${BASE}hotels/${d.image}.jpg`}
-                alt={d.ville}
-                loading="lazy"
-                onError={(e) => (e.currentTarget.style.display = "none")}
-              />
+  src={`${BASE}hotels/${d.image}.webp`}
+  alt={d.ville}
+  width="400"
+  height="300"
+  loading="lazy"
+  decoding="async"
+  onError={(e) => (e.currentTarget.style.display = "none")}
+/>
+              
               <div className="destination__text">
                 <strong>{d.ville}</strong>
                 <span>{d.texte}</span>

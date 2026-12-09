@@ -1007,3 +1007,10 @@ body {
     height: 200px;
   }
 }
+.destination img,
+.banniere__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+

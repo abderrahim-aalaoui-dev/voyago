@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import HotelCard from "../components/HotelCard";
 import { useSearchParams } from "react-router-dom";
+import API from "../api";
 const VILLES = ["Marrakech", "Casablanca", "Fès", "Tanger", "Chefchaouen"];
 
 export default function Home() {
@@ -15,7 +16,7 @@ const [ville, setVille] = useState(params.get("ville") || "");
     if (ville) params.set("ville", ville);
     params.set("prix_max", prixMax);
 
-    fetch(`http://127.0.0.1:8000/api/hotels?${params}`)
+    fetch(`${API}/hotels?${params}`)
       .then((res) => res.json())
       .then((data) => {
         setHotels(data);

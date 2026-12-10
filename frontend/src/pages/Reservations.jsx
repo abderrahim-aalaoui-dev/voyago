@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const API = "http://127.0.0.1:8000/api";
+import API from "../api";
 
 export default function Reservations() {
   const token = localStorage.getItem("token");

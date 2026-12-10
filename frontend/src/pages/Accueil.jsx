@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import HotelCard from "../components/HotelCard";
+import API from "../api";
 const BASE = import.meta.env.BASE_URL;
 const VILLES = ["Marrakech", "Casablanca", "Fès", "Tanger", "Chefchaouen","Agadir", "Kénitra", "Meknès", "Oujda"];
 const GARES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fès","Agadir"," Kénitra", "Meknès", "Oujda"];
@@ -39,7 +40,7 @@ export default function Accueil() {
   const [meilleurs, setMeilleurs] = useState([]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/hotels")
+   fetch(`${API}/hotels`)
       .then((res) => res.json())
       .then((data) => setMeilleurs(data.slice(0, 3)))
       .catch(() => {});

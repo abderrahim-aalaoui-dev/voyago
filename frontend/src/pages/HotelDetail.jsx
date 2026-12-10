@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-const API = "http://127.0.0.1:8000/api";
+import API from "../api";
 
 export default function HotelDetail() {
   const { id } = useParams();

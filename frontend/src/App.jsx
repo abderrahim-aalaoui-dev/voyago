@@ -10,6 +10,7 @@ import Trains from "./pages/Trains";
 import Billets from "./pages/Billets";
 import Admin from "./pages/Admin";
 import "./App.css";
+import API from "./api";
 
 export default function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("user") || "null"));
@@ -22,7 +23,7 @@ export default function App() {
 
   const deconnexion = async () => {
     try {
-      await fetch("http://127.0.0.1:8000/api/logout", {
+     await fetch(`${API}/logout`, {
         method: "POST",
         headers: {
           Accept: "application/json",

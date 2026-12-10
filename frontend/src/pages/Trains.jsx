@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import API from "../api";
 
-const API = "http://127.0.0.1:8000/api";
 const VILLES = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fès"];
 
 export default function Trains() {

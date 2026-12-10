@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const API = "http://127.0.0.1:8000/api";
+import API from "../api";
 const VIDE = { nom: "", ville: "", etoiles: 4, prix: 600, note: 8 };
 const TRAIN_VIDE = { depart: "", arrivee: "", jour: "", heure_depart: "08:00", heure_arrivee: "11:00", prix: 100, places: 40 };
 const VILLES_TRAIN = ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fès", "Agadir", "Kénitra", "Meknès", "Oujda"];

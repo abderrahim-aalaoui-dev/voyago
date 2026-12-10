@@ -117,7 +117,7 @@ export default function Accueil() {
           {DESTINATIONS.map((d) => (
             <Link key={d.ville} to={`/hotels?ville=${d.ville}`} className="destination">
               <img
-  src={`${BASE}hotels/${d.image}.jpg`}
+  src={`${BASE}hotels/${d.image}.webp`}
   alt={d.ville}
   width="400"
   height="300"
@@ -144,7 +144,7 @@ export default function Accueil() {
             <Link to="/trains" className="btn-link">Voir les trains</Link>
           </div>
           <div className="banniere__image">
-            <img src={`${BASE}train.jpg`} alt="Train" loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} />
+            <img src={`${BASE}train.webp`} alt="Train" loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} />
           </div>
         </div>
         <div className="trajets">

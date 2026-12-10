@@ -363,7 +363,7 @@
   color: white;
   background-image:
     linear-gradient(rgba(20, 23, 43, 0.55), rgba(20, 23, 43, 0.55)),
-    url("/hero.jpg"),
+    url("/hero.webp"),
     linear-gradient(135deg, #ae293a, #278a27);
   background-size: cover;
   background-position: center;
@@ -816,7 +816,7 @@
   padding-bottom: 110px;
   background-image:
     linear-gradient(to right, rgba(20, 23, 43, 0.75), rgba(20, 23, 43, 0.25)),
-    url("/hero.jpg"),
+   url("/hero.webp"),
     linear-gradient(135deg, #63ca4e, #a3ff7b);
 }
 

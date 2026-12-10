@@ -117,7 +117,7 @@ export default function Accueil() {
           {DESTINATIONS.map((d) => (
             <Link key={d.ville} to={`/hotels?ville=${d.ville}`} className="destination">
               <img
-  src={`${BASE}hotels/${d.image}.webp`}
+  src={`${BASE}hotels/${d.image}.jpg`}
   alt={d.ville}
   width="400"
   height="300"

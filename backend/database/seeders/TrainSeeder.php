@@ -30,15 +30,19 @@ class TrainSeeder extends Seeder
                 foreach ($horaires as $heure) {
                     $debut = $jour->copy()->setTimeFromTimeString($heure);
 
-                    Train::create([
-                        'depart' => $depart,
-                        'arrivee' => $arrivee,
-                        'jour' => $jour->toDateString(),
-                        'heure_depart' => $heure,
-                        'heure_arrivee' => $debut->copy()->addMinutes($duree)->format('H:i'),
-                        'prix' => $prix,
-                        'places' => 40,
-                    ]);
+                   Train::updateOrCreate(
+    [
+        'depart' => $depart,
+        'arrivee' => $arrivee,
+        'jour' => $jour->toDateString(),
+        'heure_depart' => $heure,
+    ],
+    [
+        'heure_arrivee' => $debut->copy()->addMinutes($duree)->format('H:i'),
+        'prix' => $prix,
+        'places' => 40,
+    ]
+);
                 }
             }
         }

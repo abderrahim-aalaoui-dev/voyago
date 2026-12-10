@@ -32,5 +32,15 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
+
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("SELECT setval(pg_get_serial_sequence('hotels','id'), (SELECT MAX(id) FROM hotels))");
+        }
+
+        $this->call([
+            RoomSeeder::class,
+            TrainSeeder::class,
+            AdminSeeder::class,
+        ]);
     }
 }

@@ -22,7 +22,7 @@ Technologies used in this project will be documented here.
 
 🚀 Live Demo
 
-"Visit VOYAGO" (loving-intuition-production-8d1ad5f5.up.railway.app)
+"Visit VOYAGO" (https://loving-intuition-production-8d1ad5f5.up.railway.app)
 
 👨‍💻 Developer
 

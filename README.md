@@ -22,7 +22,7 @@ Technologies used in this project will be documented here.
 
 🚀 Live Demo
 
-"Visit VOYAGO" (https://abderrahim-alaout-dev.github.io/voyage/)
+"Visit VOYAGO" (loving-intuition-production-8d1ad5f5.up.railway.app)
 
 👨‍💻 Developer
 
